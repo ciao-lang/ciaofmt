@@ -4,7 +4,8 @@
 :- use_module(library(process), [process_call/3]).
 :- use_module(library(bundle/bundle_paths), [bundle_path/3]).
 
-'$builder_hook'(test) :- !,
+% (hook)
+test :- !,
     % unit tests
     runtests_dir(ciaofmt, 'src'),
     % TODO: implememt in Prolog
