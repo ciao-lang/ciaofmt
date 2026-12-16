@@ -17,7 +17,7 @@ checklines(Alias) :-
     checklines(Alias, 80).
 
 checklines(Alias, Length) :-
-    absolute_file_name(Alias, FileName),
+    absolute_file_name(Alias, FileName, [file_type(source), access(read)]),
     file_to_string(FileName, String),
     checklines_string(FileName, String, Length).
 
